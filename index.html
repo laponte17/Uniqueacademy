@@ -1,0 +1,568 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  PawPrint, 
+  Instagram, 
+  Droplets, 
+  Trash2, 
+  Award, 
+  Utensils, 
+  Dog, 
+  ArrowRight, 
+  ArrowLeft, 
+  CheckCircle, 
+  Lightbulb, 
+  X,
+  Heart,
+  Star,
+  MapPin,
+  Bone
+} from 'lucide-react';
+
+// --- COMPONENTE DE ILUSTRAÇÃO DINÂMICA (SUBSTITUI IMAGENS) ---
+// Isso cria visuais bonitos sem precisar de arquivos externos
+const DynamicIllustration = ({ type, stepIndex }) => {
+  // Padrões de fundo baseados no tipo do curso
+  const patterns = {
+    water: (
+      <svg viewBox="0 0 400 200" className="w-full h-full absolute inset-0 opacity-20">
+        <path d="M0,100 C150,200 250,0 400,100 L400,200 L0,200 Z" fill="currentColor" />
+        <circle cx="50" cy="50" r="10" fill="currentColor" className="animate-bounce" style={{animationDuration: '3s'}} />
+        <circle cx="350" cy="80" r="15" fill="currentColor" className="animate-bounce" style={{animationDuration: '4s'}} />
+      </svg>
+    ),
+    nature: (
+      <svg viewBox="0 0 400 200" className="w-full h-full absolute inset-0 opacity-20">
+        <path d="M0,150 Q100,100 200,150 T400,150 L400,200 L0,200 Z" fill="currentColor" />
+        <path d="M50,150 L60,120 L70,150 Z" fill="currentColor" />
+        <path d="M350,150 L360,110 L370,150 Z" fill="currentColor" />
+      </svg>
+    ),
+    training: (
+      <svg viewBox="0 0 400 200" className="w-full h-full absolute inset-0 opacity-10">
+        <rect x="20" y="20" width="360" height="160" rx="20" stroke="currentColor" strokeWidth="4" fill="none" />
+        <circle cx="200" cy="100" r="50" stroke="currentColor" strokeWidth="4" fill="none" />
+        <path d="M180,100 L200,120 L240,80" stroke="currentColor" strokeWidth="4" fill="none" />
+      </svg>
+    ),
+    food: (
+      <svg viewBox="0 0 400 200" className="w-full h-full absolute inset-0 opacity-20">
+        <circle cx="200" cy="100" r="80" fill="currentColor" />
+        <path d="M150,100 L250,100" stroke="white" strokeWidth="4" />
+        <path d="M200,50 L200,150" stroke="white" strokeWidth="4" />
+      </svg>
+    ),
+    walk: (
+      <svg viewBox="0 0 400 200" className="w-full h-full absolute inset-0 opacity-20">
+        <path d="M0,180 C100,180 100,20 200,20 C300,20 300,180 400,180" stroke="currentColor" strokeWidth="8" fill="none" strokeDasharray="20,10" />
+      </svg>
+    )
+  };
+
+  const getIcon = () => {
+    // Retorna um ícone central grande baseado no passo e tipo
+    // Lógica simplificada para demonstração
+    if (type === 'water') return <Droplets className="w-32 h-32 text-white drop-shadow-lg transform transition-transform hover:scale-110" />;
+    if (type === 'nature') return <Trash2 className="w-32 h-32 text-white drop-shadow-lg transform transition-transform hover:scale-110" />;
+    if (type === 'training') return <Award className="w-32 h-32 text-white drop-shadow-lg transform transition-transform hover:scale-110" />;
+    if (type === 'food') return <Utensils className="w-32 h-32 text-white drop-shadow-lg transform transition-transform hover:scale-110" />;
+    if (type === 'walk') return <MapPin className="w-32 h-32 text-white drop-shadow-lg transform transition-transform hover:scale-110" />;
+    return <PawPrint className="w-32 h-32 text-white drop-shadow-lg" />;
+  };
+
+  return (
+    <div className="w-full h-full relative flex items-center justify-center overflow-hidden">
+      {patterns[type] || patterns.training}
+      <div className="z-10 animate-fade-in-up">
+        {getIcon()}
+      </div>
+    </div>
+  );
+};
+
+// --- DADOS DOS CURSOS ---
+const coursesData = [
+  {
+    id: 1,
+    title: "Xixi no Lugar Certo",
+    subtitle: "Chega de sujeira pela casa",
+    icon: Droplets,
+    visualType: "water",
+    // Gradiente bonito
+    gradient: "from-blue-400 via-blue-500 to-indigo-600",
+    shadow: "shadow-blue-200",
+    textColor: "text-blue-600",
+    description: "O guia definitivo para acabar com a sujeira pela casa e salvar seus tapetes.",
+    steps: [
+      {
+        title: "Preparando o Território",
+        content: "O primeiro passo é delimitar a área. Não deixe o filhote solto pela casa toda. Escolha um local longe da comida e da caminha.",
+        tip: "Use tapetes higiênicos ou jornal. O tapete possui atrativos olfativos que ajudam.",
+      },
+      {
+        title: "A Técnica do Relógio",
+        content: "Filhotes costumam fazer xixi logo após: acordar, comer ou brincar. Nesses momentos, leve-o imediatamente para o tapetinho.",
+        tip: "Fique com ele lá até ele fazer. Tenha paciência!",
+      },
+      {
+        title: "A Grande Festa",
+        content: "Assim que ele fizer o xixi no lugar certo, faça muita festa! Dê um petisco e carinho. Ele precisa associar o local a algo bom.",
+        tip: "Nunca esfregue o focinho dele no erro. Isso gera medo, não aprendizado.",
+      },
+      {
+        title: "Limpando os Erros",
+        content: "Se ele errar, limpe sem que ele veja. Use produtos enzimáticos que removem o cheiro totalmente.",
+        tip: "Não use água sanitária pura, o cheiro de amônia pode atraí-lo para fazer de novo no mesmo lugar.",
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "Cocô no Lugar Certo",
+    subtitle: "Regule o intestino do pet",
+    icon: Trash2,
+    visualType: "nature",
+    gradient: "from-amber-400 via-orange-500 to-red-500",
+    shadow: "shadow-orange-200",
+    textColor: "text-orange-600",
+    description: "Entenda a rotina intestinal do seu pet e evite surpresas desagradáveis.",
+    steps: [
+      {
+        title: "Regule a Alimentação",
+        content: "Cocô tem hora! Alimente seu pet em horários fixos. Se a comida entra com hora marcada, ela sai com hora (quase) marcada.",
+        tip: "Evite deixar ração disponível o dia todo.",
+      },
+      {
+        title: "Sinais de Alerta",
+        content: "Observe os sinais: cheirar o chão intensamente, girar em círculos ou ficar inquieto. Viu isso? Corra para o tapete.",
+        tip: "O passeio ajuda a estimular o intestino pelo movimento.",
+      },
+      {
+        title: "Privacidade é Tudo",
+        content: "Diferente do xixi, o cocô exige mais privacidade e calma para alguns cães. Não fique encarando ou apressando.",
+        tip: "Se ele fizer errado, apenas ignore e limpe depois. Se fizer certo, PREMIE!",
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "Adestramento Caseiro",
+    subtitle: "Comandos básicos",
+    icon: Award,
+    visualType: "training",
+    gradient: "from-purple-400 via-fuchsia-500 to-pink-600",
+    shadow: "shadow-purple-200",
+    textColor: "text-purple-600",
+    description: "Comandos básicos de obediência para um convívio harmônico em família.",
+    steps: [
+      {
+        title: "O Comando 'Senta'",
+        content: "Segure um petisco acima da cabeça do cão e leve para trás. O bumbum dele vai descer naturalmente. Quando encostar no chão, diga 'SENTA' e dê o prêmio.",
+        tip: "Repita 5 minutos por dia.",
+      },
+      {
+        title: "O Comando 'Fica'",
+        content: "Com ele sentado, mostre a palma da mão aberta e diga 'FICA'. Dê um passo para trás. Se ele não mover, premie. Aumente a distância gradualmente.",
+        tip: "Não chame ele pelo nome para sair do 'fica', use uma palavra de liberação como 'OK' ou 'VEM'.",
+      },
+      {
+        title: "Não Pular nas Pessoas",
+        content: "Quando ele pular, vire de costas e cruze os braços. Só dê atenção quando as 4 patas estiverem no chão.",
+        tip: "Ignorar é a punição mais forte para um cão que busca atenção.",
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: "Nutrição Turbo",
+    subtitle: "Ração mais saborosa",
+    icon: Utensils,
+    visualType: "food",
+    gradient: "from-emerald-400 via-green-500 to-teal-600",
+    shadow: "shadow-green-200",
+    textColor: "text-emerald-600",
+    description: "Receitas saudáveis para cães com paladar exigente ou falta de apetite.",
+    steps: [
+      {
+        title: "A Regra de Ouro",
+        content: "Nunca substitua a ração totalmente sem orientação veterinária. Vamos usar 'toppers' (coberturas) saudáveis.",
+        tip: "Introduza novos alimentos aos poucos para evitar diarreia.",
+      },
+      {
+        title: "Caldo Mágico",
+        content: "Ferva ossos (boi ou frango) com água e vinagre de maçã por longas horas. Coe e congele. É rico em colágeno e muito saboroso.",
+        tip: "Sirva morno sobre a ração seca.",
+      },
+      {
+        title: "Mix de Vegetais",
+        content: "Cenoura ralada, chuchu cozido no vapor ou abobrinha. Misture uma colher de sopa na ração.",
+        tip: "Evite cebola, uva e chocolate, que são tóxicos!",
+      },
+      {
+        title: "Ovo: Superalimento",
+        content: "Um ovo cozido ou mexido (sem sal/óleo) é uma excelente fonte de proteína para misturar na ração esporadicamente.",
+        tip: "A casca do ovo moída também é fonte de cálcio.",
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "Passeador Pro",
+    subtitle: "Renda extra com pets",
+    icon: MapPin,
+    visualType: "walk",
+    gradient: "from-orange-400 via-amber-500 to-yellow-500",
+    shadow: "shadow-orange-200",
+    textColor: "text-orange-600",
+    description: "Como passear com segurança e gerar renda extra na sua vizinhança.",
+    steps: [
+      {
+        title: "Kit de Sobrevivência",
+        content: "Nunca saia sem: Guias resistentes, coleira de identificação, saquinhos para fezes e água fresca.",
+        tip: "Tenha um cinto de segurança abdominal para ter as mãos livres em emergências.",
+      },
+      {
+        title: "Primeiros Clientes",
+        content: "Comece passeando com cães de amigos. Tire fotos ótimas e poste no Instagram marcando a localização.",
+        tip: "Ofereça o 1º passeio grátis como degustação.",
+      },
+      {
+        title: "Linguagem Canina",
+        content: "Entenda os sinais. Rabo entre as pernas (medo), pelos eriçados (alerta). Evite contato frontal com cães desconhecidos na rua.",
+        tip: "Você é o líder do passeio, mantenha a calma e assertividade.",
+      }
+    ]
+  }
+];
+
+// --- COMPONENTES VISUAIS ---
+
+const Header = ({ goHome, minimal }) => (
+  <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${minimal ? 'bg-transparent py-4' : 'bg-white/90 backdrop-blur-md shadow-sm py-3'}`}>
+    <div className="max-w-4xl mx-auto px-6 flex justify-between items-center">
+      <button 
+        className="flex items-center gap-2 group focus:outline-none" 
+        onClick={goHome}
+      >
+        <div className={`p-2 rounded-xl transition-all duration-300 ${minimal ? 'bg-white/20 text-white backdrop-blur-sm' : 'bg-teal-500 text-white shadow-teal-200 shadow-lg'}`}>
+          <PawPrint size={22} fill="currentColor" />
+        </div>
+        {!minimal && (
+          <div className="text-left animate-fade-in-right">
+            <h1 className="font-bold text-gray-800 text-lg leading-none tracking-tight">Unique Vida Pet</h1>
+            <p className="text-[10px] text-teal-600 font-black tracking-widest uppercase mt-0.5">Academy</p>
+          </div>
+        )}
+      </button>
+      
+      {!minimal && (
+        <a 
+          href="https://instagram.com/uniquevidapet" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="text-gray-400 hover:text-pink-600 transition p-2 bg-gray-50 rounded-full hover:bg-pink-50"
+        >
+          <Instagram size={22} />
+        </a>
+      )}
+    </div>
+  </header>
+);
+
+const Hero = () => (
+  <div className="relative pt-28 pb-10 px-6 overflow-hidden bg-white">
+    <div className="absolute top-0 right-0 w-64 h-64 bg-teal-100 rounded-full blur-3xl opacity-50 -mr-16 -mt-16"></div>
+    <div className="absolute top-20 left-0 w-32 h-32 bg-yellow-100 rounded-full blur-3xl opacity-50 -ml-10"></div>
+    
+    <div className="relative z-10 max-w-4xl mx-auto">
+      <div className="inline-flex items-center gap-2 px-3 py-1 bg-teal-50 border border-teal-100 rounded-full mb-4">
+        <Star size={12} className="text-teal-600 fill-teal-600" />
+        <span className="text-xs font-bold text-teal-700 tracking-wide uppercase">Conteúdo Exclusivo</span>
+      </div>
+      <h2 className="text-4xl font-black text-gray-900 leading-tight mb-3">
+        Aprenda a cuidar <br/>
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-emerald-600">melhor do seu pet</span>
+      </h2>
+      <p className="text-gray-500 text-lg max-w-md leading-relaxed">
+        Guias rápidos e práticos para transformar a convivência com seu melhor amigo. Escolha um tema abaixo:
+      </p>
+    </div>
+  </div>
+);
+
+const CourseCard = ({ course, onSelect }) => {
+  const Icon = course.icon;
+  return (
+    <button 
+      onClick={() => onSelect(course)}
+      className="group relative w-full text-left bg-white rounded-3xl p-1 overflow-hidden shadow-lg shadow-gray-100 border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 active:scale-95"
+    >
+      <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${course.gradient} opacity-10 rounded-bl-full transition-all group-hover:scale-110 duration-500`}></div>
+      
+      <div className="p-5 relative z-10 flex flex-col h-full">
+        <div className="flex justify-between items-start mb-4">
+          <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${course.gradient} flex items-center justify-center text-white shadow-lg shadow-opacity-30 mb-2 transform transition-transform group-hover:rotate-6`}>
+            <Icon size={28} />
+          </div>
+          <div className="bg-gray-50 rounded-full p-2 text-gray-300 group-hover:text-gray-600 transition-colors">
+            <ArrowRight size={18} />
+          </div>
+        </div>
+        
+        <div>
+          <span className={`text-[10px] font-bold uppercase tracking-wider ${course.textColor} mb-1 block`}>{course.subtitle}</span>
+          <h3 className="font-bold text-gray-800 text-xl leading-tight mb-2">{course.title}</h3>
+          <p className="text-gray-500 text-sm leading-relaxed line-clamp-2">{course.description}</p>
+        </div>
+      </div>
+    </button>
+  );
+};
+
+const CourseViewer = ({ course, goBack }) => {
+  const [currentStep, setCurrentStep] = useState(0);
+  const [isCompleted, setIsCompleted] = useState(false);
+  const [direction, setDirection] = useState('next');
+
+  const step = course.steps[currentStep];
+  const isLastStep = currentStep === course.steps.length - 1;
+  
+  // Calcular progresso
+  const progress = ((currentStep + 1) / course.steps.length) * 100;
+
+  const handleNext = () => {
+    setDirection('next');
+    if (isLastStep) {
+      setIsCompleted(true);
+    } else {
+      setCurrentStep(prev => prev + 1);
+      const scrollContainer = document.getElementById('main-scroll');
+      if (scrollContainer) scrollContainer.scrollTop = 0;
+    }
+  };
+
+  const handlePrev = () => {
+    setDirection('prev');
+    if (currentStep > 0) {
+      setCurrentStep(prev => prev - 1);
+      const scrollContainer = document.getElementById('main-scroll');
+      if (scrollContainer) scrollContainer.scrollTop = 0;
+    }
+  };
+
+  if (isCompleted) {
+    return (
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-8 text-center animate-fade-in relative overflow-hidden">
+        {/* Confetti effect background simplified */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+             <div className="absolute top-10 left-10 text-yellow-400 animate-bounce delay-100"><Star fill="currentColor" /></div>
+             <div className="absolute top-20 right-20 text-blue-400 animate-bounce delay-300"><Star fill="currentColor" size={16}/></div>
+             <div className="absolute bottom-40 left-1/4 text-pink-400 animate-bounce delay-700"><Star fill="currentColor" size={24}/></div>
+        </div>
+
+        <div className="w-32 h-32 bg-gradient-to-tr from-green-400 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl shadow-green-200 animate-scale-up">
+          <CheckCircle className="text-white w-16 h-16" strokeWidth={3} />
+        </div>
+        
+        <h2 className="text-3xl font-black text-gray-900 mb-2">Parabéns!</h2>
+        <p className="text-gray-500 mb-10 max-w-xs mx-auto">Você completou o módulo <span className="font-bold text-gray-800">{course.title}</span> com sucesso.</p>
+        
+        <div className="w-full max-w-sm space-y-4">
+          <a href="https://instagram.com/uniquevidapet" target="_blank" rel="noopener noreferrer" 
+             className="block w-full bg-gradient-to-r from-teal-500 to-emerald-600 text-white font-bold py-4 rounded-2xl shadow-lg shadow-teal-200 hover:shadow-xl hover:scale-105 transition-all transform flex items-center justify-center gap-2">
+            <Instagram size={20} />
+            Falar com a Unique
+          </a>
+          
+          <button 
+            onClick={goBack}
+            className="block w-full bg-white border-2 border-gray-100 text-gray-500 font-bold py-4 rounded-2xl hover:bg-gray-50 transition-colors"
+          >
+            Voltar para o Início
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      {/* Header Imersivo */}
+      <div className={`relative h-64 bg-gradient-to-br ${course.gradient} rounded-b-[40px] shadow-lg overflow-hidden shrink-0`}>
+        <Header goHome={goBack} minimal={true} />
+        
+        {/* Ilustração de Fundo */}
+        <div className="absolute inset-0 text-white/20">
+            <DynamicIllustration type={course.visualType} stepIndex={currentStep} />
+        </div>
+
+        {/* Título Sobreposto */}
+        <div className="absolute bottom-0 left-0 right-0 p-8 pt-20 bg-gradient-to-t from-black/40 to-transparent">
+           <div className="flex items-center gap-2 mb-1">
+             <span className="bg-white/20 backdrop-blur-md text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest border border-white/20">
+                Passo {currentStep + 1}/{course.steps.length}
+             </span>
+           </div>
+           <h2 className="text-3xl font-black text-white leading-none drop-shadow-md">{course.title}</h2>
+        </div>
+      </div>
+
+      <div className="flex-1 px-4 -mt-6 pb-28">
+        {/* Barra de Progresso com Patinha */}
+        <div className="max-w-2xl mx-auto mb-6 relative px-2">
+            <div className="h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                <div className={`h-full bg-gradient-to-r ${course.gradient} transition-all duration-500 ease-out`} style={{ width: `${progress}%` }}></div>
+            </div>
+            {/* Patinha indicadora */}
+            <div 
+                className="absolute top-1/2 -mt-3 transition-all duration-500 ease-out z-10"
+                style={{ left: `calc(${progress}% - 12px)` }}
+            >
+                <div className={`bg-white p-1 rounded-full shadow-md border-2 border-gray-100`}>
+                   <PawPrint size={12} className={course.textColor.replace('text-', 'fill-')} />
+                </div>
+            </div>
+        </div>
+
+        {/* Card de Conteúdo */}
+        <div className="max-w-2xl mx-auto bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-10 animate-fade-in-up">
+            <h3 className="text-2xl font-bold text-gray-800 mb-4">{step.title}</h3>
+            <p className="text-gray-600 text-lg leading-relaxed mb-8">{step.content}</p>
+
+            {step.tip && (
+                <div className="relative bg-yellow-50 rounded-2xl p-5 border border-yellow-100">
+                    <div className="absolute -top-3 -left-2 bg-yellow-400 text-white p-1.5 rounded-lg shadow-sm rotate-[-10deg]">
+                        <Lightbulb size={20} fill="currentColor" />
+                    </div>
+                    <p className="text-yellow-800 font-medium text-sm pl-2">
+                        <span className="font-black uppercase text-xs tracking-wider block mb-1 text-yellow-600">Dica Unique</span>
+                        {step.tip}
+                    </p>
+                </div>
+            )}
+        </div>
+      </div>
+
+      {/* Controles Fixos */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-lg border-t border-gray-100 p-4 pb-6 z-40">
+        <div className="max-w-2xl mx-auto flex gap-3">
+          <button 
+            onClick={handlePrev}
+            disabled={currentStep === 0}
+            className={`w-14 h-14 rounded-full font-bold transition flex items-center justify-center
+              ${currentStep === 0 ? 'bg-gray-100 text-gray-300' : 'bg-white border-2 border-gray-200 text-gray-600 hover:border-gray-400'}`}
+          >
+            <ArrowLeft size={24} />
+          </button>
+          
+          <button 
+            onClick={handleNext}
+            className={`flex-1 h-14 rounded-full font-bold text-white shadow-lg shadow-gray-300 transition-all transform active:scale-95 flex items-center justify-center gap-3 text-lg
+              bg-gradient-to-r ${course.gradient} hover:brightness-110`}
+          >
+            {isLastStep ? 'Concluir' : 'Próximo'} <ArrowRight size={24} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default function App() {
+  const [selectedCourse, setSelectedCourse] = useState(null);
+
+  // Scroll to top when selecting a course
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [selectedCourse]);
+
+  return (
+    <div className="min-h-screen bg-gray-50 font-sans text-gray-900" id="main-scroll">
+      
+      {!selectedCourse ? (
+        <div className="animate-fade-in pb-10">
+          <Header goHome={() => {}} />
+          <Hero />
+          
+          <main className="container mx-auto px-6 -mt-4 relative z-20">
+            <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {coursesData.map(course => (
+                <CourseCard 
+                  key={course.id} 
+                  course={course} 
+                  onSelect={setSelectedCourse} 
+                />
+              ))}
+            </div>
+
+            {/* Banner Promocional Footer */}
+            <div className="max-w-4xl mx-auto mt-12 mb-8">
+              <div className="bg-gray-900 rounded-3xl p-8 relative overflow-hidden flex flex-col md:flex-row items-center gap-6 text-center md:text-left shadow-2xl shadow-gray-300">
+                <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-gray-800 rounded-full blur-3xl opacity-50"></div>
+                
+                <div className="bg-gray-800 p-4 rounded-2xl relative z-10 shrink-0 border border-gray-700">
+                  <Heart className="text-pink-500 w-8 h-8 fill-current animate-pulse" />
+                </div>
+                
+                <div className="flex-1 relative z-10">
+                  <h3 className="font-bold text-white text-xl">Proteja quem você ama</h3>
+                  <p className="text-gray-400 text-sm mt-2 leading-relaxed">
+                    A Unique Vida Pet oferece planos completos com a melhor rede credenciada da região.
+                  </p>
+                </div>
+                
+                <a 
+                  href="https://instagram.com/uniquevidapet" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="bg-white text-gray-900 px-8 py-4 rounded-xl font-bold text-sm shadow-md hover:bg-gray-100 transition relative z-10 whitespace-nowrap"
+                >
+                  Cotar Agora
+                </a>
+              </div>
+            </div>
+            
+            <footer className="text-center text-gray-400 text-xs pb-8">
+                <p>&copy; 2025 Unique Vida Pet. Feito com amor por patas.</p>
+            </footer>
+
+          </main>
+        </div>
+      ) : (
+        <CourseViewer 
+          course={selectedCourse} 
+          goBack={() => setSelectedCourse(null)} 
+        />
+      )}
+      
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; }
+
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInRight {
+          from { opacity: 0; transform: translateX(-10px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes scaleUp {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+        .animate-fade-in-right { animation: fadeInRight 0.5s ease-out forwards; }
+        .animate-scale-up { animation: scaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+      `}</style>
+    </div>
+  );
+}
+
+
